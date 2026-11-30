@@ -1,0 +1,346 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- Reel 54 · „Apostila alemã de órgão estadual: vale?“ · Certidão de nascimento alemão → português R$ 169 na tabela · Post Mo 07.12.2026 (DE-Slot)
+     Format „Bandeja“ (Held-Objekt: Ablagekorb/Bandeja de documentos aus Pinho mit Vorderlippe und Seitenleisten; Bühne = Innenfläche;
+     Requisiten nur Formen: Certidão-Karte (Kopfband Sálvia, Rundstempel, Unterschrift), Apostila-Blatt (Doppelrahmen, Feldzeilen ohne Ziffern,
+     Rundsiegel), Behörden-Gebäude (Giebel + Säulen; Bundes-Gebäude mit Kuppel), Akten-Stapel (Sentença), Richterhammer, Versão (Kopfband Pinho,
+     Siegel-Rosette, Unterschrift), zwei Rund-Plaketten mit Verbindungslinie, Preisschild ohne Zahl, Handy-Umriss, Haken, Fragezeichen, Ring –
+     keine Schrift, keine Zahlen, keine Daten, kein Wappen, keine Flaggen, keine Landkarte, kein Firmenlogo).
+     Szenenwechsel = „Folha-Schnitt“: ein Blatt fällt 0,10 s vor dem Schlag von oben in die Bandeja, deckt die Innenfläche auf dem Schlag ganz
+     (harter Schnitt des Inhalts darunter) und rutscht bis +0,18 s unter die Vorderlippe; nie zwei Inhalte übereinander.
+     Grund Névoa #BDCBCB (Hook/Endcard Dark, Marker Areia/Dark; Caption-Pillen Papier/Dark, Marker Sálvia/Dark; Belege Papier/Dark mit Pinho-Rand;
+     Chips Dark/Weiß; nie Weiß auf Névoa/Areia/Sálvia) · bossa 120 BPM D (R53 Autos/Pinho/pop · R52 Mural/Areia/funk · R51 Fichário/Sálvia/lofi).
+     Etikett Dokument + Richtung + Preis in Frame 0 = Standard seit R35; Hook-Frage ist ein Kauf-Zweifel (gilt die Apostila eines deutschen Landesamts?),
+     NICHT die Preisfrage; das Etikett nennt nur Dokument/Richtung/Preis → verrät die Antwort nicht.
+     Szenen 3,5 s, Endcard „Envie a foto: preço na hora.“ (Standard), Mitmach als Pille „SIM ou NÃO?“ (Standard-Pille, keine Knöpfe).
+     Neue Variable (nur GMB-Fassung): Endcard nennt die WhatsApp-Nummer zuerst und größer (82 px) über traduzme.com.br; Hauptfassung Standard.
+     Quellen je Aussage: STORYBOARD.md (Q1 precos de/to_pt certidao de nascimento · Q1b analisar v52 / pix-cob v64 · Q2–Q5 BfAA Apostille ·
+     Q6 HCCH + PF · Q7 PF · Q8 Rechner fl1–fl4). -->
+<link rel="stylesheet" href="../fonts/os.css">
+<style>
+:root{--dark:#1F3B35;--pinho:#376259;--sal:#97B9A8;--areia:#EEDECE;--nevoa:#BDCBCB;--paper:#FBFAF6}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;font-family:'Open Sans',sans-serif;background:var(--nevoa)}
+.abs{position:absolute}
+#stage{position:absolute;inset:0;overflow:hidden;background:radial-gradient(1100px 1300px at 50% 36%,#CCD8D7 0%,#BDCBCB 58%,#ADBDBC 100%)}
+#world{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0}
+.obj{position:absolute;left:0;top:0;transform-origin:50% 50%}
+.hook{position:absolute;left:104px;top:320px;font-weight:800;font-size:92px;line-height:1.08;letter-spacing:-3px;color:var(--dark);white-space:nowrap}
+.hook .mk{display:inline-block;background:var(--areia);color:var(--dark);border-radius:16px;padding:0 14px 10px;margin:0 -8px;line-height:1.02}
+.cap{position:absolute;left:90px;top:320px}
+.cap .ln{display:table;margin-bottom:8px;padding:6px 24px 10px;border-radius:24px;background:var(--paper);color:var(--dark);font-weight:800;font-size:66px;line-height:1.12;letter-spacing:-1px;white-space:nowrap;transform-origin:0 50%;box-shadow:0 6px 16px rgba(20,40,36,.22)}
+.cap .ln .mk{display:inline-block;background:var(--sal);color:var(--dark);padding:0 8px 4px;border-radius:10px;line-height:1.08}
+.chip{position:absolute;left:90px;top:552px;height:88px;padding:0 32px;border-radius:44px;font-size:54px;letter-spacing:-1px;font-weight:800;display:flex;align-items:center;white-space:nowrap;background:var(--dark);color:#fff;transform-origin:0 50%}
+.src{position:absolute;left:90px;top:672px;height:64px;padding:0 24px;border-radius:32px;background:var(--paper);border:4px solid var(--pinho);color:var(--dark);font-weight:700;font-size:44px;display:flex;align-items:center;gap:12px;white-space:nowrap}
+.big{position:absolute;font-weight:800;color:var(--dark);letter-spacing:-1px;white-space:nowrap}
+.hd{position:absolute;font-weight:800;color:var(--dark);letter-spacing:-.5px;line-height:1.18;white-space:nowrap}
+#STG{width:960px;height:1080px}
+</style>
+<!-- qa: Bandeja, Certidão, Apostila-Blatt, Gebäude, Stapel, Hammer, Versão, Plaketten, Preisschild, Handy und Folha-Schnitt tragen nur Formen
+     (keine Schrift, keine Zahlen, keine Daten, kein Wappen, keine Flaggen); einzige Schrift auf Objekten ist das Etikett #TAG (Dokument + Richtung + Preis,
+     Standard seit R35). ignoreText nur „traduzme“. -->
+<!-- qa-Ausnahme maxNewWords 24 (Grund): Frame 0 trägt mit dem Pflicht-Etikett 18 Wörter (Hook 6 + Mitmach 3 + Etikett 9).
+     An der Loop-Naht (34,2 s, harter Schnitt auf Frame 0, Raster D6) misst qa_frames sie als „neu“ mit nur 0,3 s Standzeit, weil das Video dort endet;
+     im echten Loop stehen sie 2,97 s wie in Frame 0 (gleiche Ausnahme wie R35–R53, Abnahme 35-1 „vertretbar“). -->
+<script type="application/json" id="qa-config">{"ignoreText":"^(traduzme)$","maxNewWords":24}</script>
+</head>
+<body><div id="stage">
+  <div class="abs" id="bg1" style="left:-260px;top:120px;width:620px;height:620px;border-radius:50%;background:rgba(251,250,246,.16)"></div>
+  <div class="abs" id="bg2" style="left:760px;top:560px;width:520px;height:520px;border-radius:50%;background:rgba(55,98,89,.10)"></div>
+
+  <div id="world">
+    <!-- Held-Objekt: Bandeja (960 × 1080 lokal): Rückwand x 100–860 / y 110–910, Innenfläche (Bühne) x 170–820 / y 150–870, Vorderlippe y 846–918;
+         Inhalt per clipPath auf die Innenfläche (keine Requisiten-Blitzer am Rand) -->
+    <div class="obj" id="STG" data-qa="object"><svg id="PH" width="960" height="1080" viewBox="0 0 960 1080"></svg></div>
+    <!-- Etikett (Standard): Dokument + Richtung + Preis ab Frame 0 -->
+    <div class="obj" id="TAG" data-qa="object" style="width:744px;height:248px;border-radius:28px;background:var(--paper);border:8px solid #1F3B35;box-shadow:0 14px 28px rgba(20,40,36,.30)">
+      <div class="hd" style="left:36px;top:10px;font-size:48px">Certidão de nascimento</div>
+      <div class="hd" style="left:36px;top:66px;font-size:48px;display:flex;align-items:center;gap:16px">alemão<svg width="60" height="38" viewBox="0 0 140 90"><path d="M10 45H110" stroke="#1F3B35" stroke-width="16" stroke-linecap="round"/><path d="M80 12l40 33-40 33" fill="none" stroke="#1F3B35" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/></svg>português</div>
+      <div class="abs" style="left:36px;top:132px;width:656px;height:6px;border-radius:3px;background:#97B9A8"></div>
+      <div class="hd" style="left:32px;top:126px;font-size:96px;letter-spacing:-3px">R$ 169</div>
+      <div class="hd" style="left:370px;top:166px;font-size:46px;line-height:1.1">na tabela</div>
+    </div>
+  </div>
+
+  <!-- ===== Text-Ebene ===== -->
+  <div class="hook" id="hook">Apostila alemã<br>de órgão<br>estadual:<br><span class="mk" id="mk1">vale?</span></div>
+  <div class="chip" id="mit" style="top:752px;background:#FBFAF6;color:#1F3B35;border:4px solid #376259">SIM ou NÃO?</div>
+
+  <div class="cap" id="c1"><div class="ln">Certidão alemã:</div><div class="ln"><span class="mk">o estado apostila.</span></div></div>
+  <div class="cap" id="c2"><div class="ln">Sentença: apostila</div><div class="ln"><span class="mk">no Landgericht.</span></div></div>
+  <div class="cap" id="c3"><div class="ln">Documento federal:</div><div class="ln"><span class="mk">apostila no BfAA.</span></div></div>
+  <div class="cap" id="c4"><div class="ln">Cada estado alemão:</div><div class="ln"><span class="mk">seu próprio órgão.</span></div></div>
+  <div class="cap" id="c5"><div class="ln">Alemanha e Brasil:</div><div class="ln"><span class="mk">na Convenção.</span></div></div>
+  <div class="cap" id="c6"><div class="ln">Depois, no Brasil:</div><div class="ln" style="letter-spacing:-2px"><span class="mk">tradução juramentada.</span></div></div>
+  <div class="cap" id="c7"><div class="ln">Alemão, na tabela:</div><div class="ln"><span class="mk">R$ 169 a certidão.</span></div></div>
+
+  <div class="src" id="s1" data-qa="beleg">Órgão estadual (Land) · BfAA</div>
+  <div class="src" id="s2" data-qa="beleg">Em geral, tribunal regional · BfAA</div>
+  <div class="src" id="s3" data-qa="beleg">Só documentos federais · BfAA</div>
+  <div class="src" id="s4" data-qa="beleg">Órgão do respectivo estado · BfAA</div>
+  <div class="src" id="s5" data-qa="beleg">Fora dela: em geral, legalização</div>
+  <div class="src" id="s6" data-qa="beleg">Em geral · Polícia Federal</div>
+  <div class="src" id="s7" data-qa="beleg">Preço fixo · até 4 páginas</div>
+
+  <div class="chip" id="chip"><span id="chipT">Preço na hora · link na bio</span></div>
+
+  <!-- Endcard (Absender traduzme; Kopf an der Hook-Position; Standard-Handlungsaufforderung; kein Preis).
+       GMB-Variable: WhatsApp-Nummer zuerst und größer (82 px), traduzme.com.br darunter; Hauptfassung Standard (URL, dann WhatsApp, je 66 px). -->
+  <div class="abs" id="end" style="left:0;top:0;width:1080px;height:1920px;opacity:0">
+    <div class="hook" id="eHead" style="top:336px;font-size:96px;line-height:1.16">Certidão<br>alemã?<br><span class="mk">Envie a foto:</span><br><span class="mk">preço na hora.</span></div>
+    <div class="chip" id="eBio" style="top:816px">link na bio</div>
+    <div class="big" id="eUrl" style="left:104px;top:944px;font-size:66px">traduzme.com.br</div>
+    <div class="big" id="eWa" style="left:104px;top:1040px;font-size:66px;display:flex;align-items:center;gap:24px"><svg id="eWaI" width="72" height="72" viewBox="0 0 32 32"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3z" fill="#1F3B35"/><path d="M11.6 9.6c.3-.6.6-.6 1-.6h.8c.3 0 .6.1.8.6l1.1 2.6c.1.3.1.6-.1.9l-.7.9c-.2.2-.2.5 0 .8a10 10 0 0 0 4.3 3.8c.3.1.6.1.8-.1l.9-1.1c.2-.3.6-.3.9-.2l2.6 1.2c.3.2.5.4.4.8-.2 1.3-1.3 2.4-2.7 2.5-1.2.1-3.6-.5-6.4-3.1-2.6-2.4-3.7-5-3.8-6.2 0-.8.3-1.6.8-2.3z" fill="#EEDECE"/></svg>(61) 99803-8363</div>
+  </div>
+</div>
+<script>
+// GMB-Fassung (≤ 30 s, ohne 13,5–17,0 „Cada estado alemão: seu próprio órgão.“, Endcard 5,0 s statt 6,7 s): gmb/reel.html setzt GMB=1, oder URL ?cut=gmb
+// (Die Convenção-Szene 17,0 bleibt in beiden Fassungen: jede Apostila-Aussage braucht den Convenção-Hinweis.)
+let GMB=1;
+if(new URLSearchParams(location.search).get('cut')==='gmb') GMB=1;
+const END=GMB?29.3:34.5;
+const CUT=13.5;
+const SKIP=GMB?[[CUT,3.5]]:[];   // Designzeit: 13,5–17,0
+function remap(tn){let t=tn;for(const [a,d] of SKIP){if(t>=a-1e-6)t+=d;}return t;}
+const LOOPD=GMB?32.5:34.2;   // GMB: Endcard 27,5–32,5 (5,0 s)
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const lin=(t,a,b)=>cl((t-a)/(b-a));
+const eo=x=>1-Math.pow(1-x,3);
+const eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const back=x=>{const c=1.6;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+// 120 BPM: Schlag 0,5 s. Szenen je 3,5 s: 0 Hook · 3,0 certidão/estado · 6,5 sentença/tribunal · 10,0 federal/BfAA · 13,5 cada estado · 17,0 Convenção · 20,5 tradução no Brasil · 24,0 preço · 27,5 Endcard · 34,2 Loop
+const SC=[3.0,6.5,10.0,13.5,17.0,20.5,24.0];
+const ENDC=27.5;
+const PUNCH=[2.5,7.5,11.0,14.5,21.5,25.5];
+const PANE={0:0,3.0:1,6.5:2,10.0:3,13.5:4,17.0:5,20.5:6,24.0:7};
+const WD=.10, WU=.18;   // Blatt fällt 0,10 s vor dem Wechsel (3 Frames), deckt die Innenfläche auf dem Schlag (harter Schnitt), ist bei +0,18 s unter der Lippe
+const CAPD=3.42;
+
+// ---- Requisiten (eigene SVG, nur Formen) ----
+const OK=(cx,cy,r,id)=>`<g id="${id}" data-c="${cx},${cy}"><circle cx="${cx}" cy="${cy}" r="${r}" fill="#1F3B35" stroke="#FBFAF6" stroke-width="${r*.1}"/><path d="M${cx-r*.45} ${cy+r*.03}l${r*.3} ${r*.3} ${r*.6}-${r*.62}" fill="none" stroke="#FBFAF6" stroke-width="${r*.2}" stroke-linecap="round" stroke-linejoin="round"/></g>`;
+const QM=(cx,cy,r,id)=>`<g id="${id}" data-c="${cx},${cy}"><circle cx="${cx}" cy="${cy}" r="${r}" fill="#FBFAF6" stroke="#1F3B35" stroke-width="${r*.1}"/><path d="M${cx-r*.32} ${cy-r*.22}a${r*.34} ${r*.34} 0 1 1 ${r*.5} ${r*.3}c-${r*.14} ${r*.08}-${r*.18} ${r*.16}-${r*.18} ${r*.3}" fill="none" stroke="#1F3B35" stroke-width="${r*.2}" stroke-linecap="round"/><circle cx="${cx}" cy="${cy+r*.58}" r="${r*.12}" fill="#1F3B35"/></g>`;
+const LN=(x,ys,ws,c,h=12)=>ys.map((y,i)=>`<rect x="${x}" y="${y}" width="${ws[i]}" height="${h}" rx="${h/2}" fill="${c}"/>`).join('');
+// Certidão (320 × 400 um 0/0)
+function CERT(hc='#97B9A8'){return `<rect x="-160" y="-200" width="320" height="400" rx="14" fill="#FFFFFF" stroke="#1F3B35" stroke-width="6"/>
+  <rect x="-160" y="-200" width="320" height="58" rx="14" fill="${hc}"/><rect x="-160" y="-160" width="320" height="18" fill="${hc}"/>
+  <rect x="-120" y="-182" width="150" height="14" rx="7" fill="#1F3B35"/>
+  <rect x="-130" y="-116" width="210" height="22" rx="8" fill="#1F3B35"/>
+  ${LN(-130,[-74,-48,-22,4,30,56],[240,200,226,180,232,150],'#7D8C86')}
+  <circle cx="84" cy="128" r="38" fill="none" stroke="#97B9A8" stroke-width="7"/><circle cx="84" cy="128" r="22" fill="none" stroke="#97B9A8" stroke-width="4"/>
+  <path d="M-124 146c14-20 26 16 40-2s22 12 36-4" fill="none" stroke="#1F3B35" stroke-width="5" stroke-linecap="round"/>`;}
+// Apostila-Blatt (300 × 380): Doppelrahmen Pinho, Kopfbalken, 10 Feldzeilen mit Punkt (ohne Ziffern), Rundsiegel (id aseal…), Unterschrift
+function APO(sfx=''){return `<rect x="-150" y="-190" width="300" height="380" rx="10" fill="#FFFDF7" stroke="#1F3B35" stroke-width="6"/>
+  <rect x="-132" y="-172" width="264" height="344" rx="6" fill="none" stroke="#376259" stroke-width="5"/>
+  <rect x="-80" y="-156" width="160" height="20" rx="8" fill="#376259"/>
+  ${[0,1,2,3,4,5,6,7,8,9].map(i=>`<circle cx="-108" cy="${-112+i*23}" r="5" fill="#376259"/><rect x="-94" y="${-117+i*23}" width="${[150,120,170,110,160,130,150,100,140,120][i]}" height="10" rx="5" fill="#9AA6A1"/>`).join('')}
+  <g id="aseal${sfx}" data-c="80,${128}"><circle cx="80" cy="128" r="34" fill="#BDCBCB" stroke="#1F3B35" stroke-width="5"/><circle cx="80" cy="128" r="20" fill="none" stroke="#376259" stroke-width="4"/></g>
+  <path d="M-112 150c12-18 22 14 34-2s20 10 32-4" fill="none" stroke="#1F3B35" stroke-width="5" stroke-linecap="round"/>`;}
+// Versão (320 × 400): Kopfband Pinho, Zeilen, Siegel-Rosette, Unterschrift
+function VER(sfx=''){return `<rect x="-160" y="-200" width="320" height="400" rx="14" fill="#FFFFFF" stroke="#1F3B35" stroke-width="6"/>
+  <rect x="-160" y="-200" width="320" height="58" rx="14" fill="#376259"/><rect x="-160" y="-160" width="320" height="18" fill="#376259"/>
+  <rect x="-120" y="-182" width="150" height="14" rx="7" fill="#EEDECE"/>
+  ${LN(-130,[-116,-88,-60,-32,-4,24,52],[250,214,236,190,244,206,160],'#1F3B35')}
+  <path d="M-128 140c16-26 28 18 44-4s24 14 40-6 20 10 30 0" fill="none" stroke="#1F3B35" stroke-width="6" stroke-linecap="round"/>
+  <g id="seal${sfx}" data-c="88,128"><path d="M70 150l-14 46 22-12 10 22 8-48z" fill="#376259"/><path d="M106 150l14 46-22-12-10 22-8-48z" fill="#1F3B35"/>
+   <circle cx="88" cy="128" r="40" fill="#97B9A8" stroke="#1F3B35" stroke-width="6"/><circle cx="88" cy="128" r="24" fill="none" stroke="#FBFAF6" stroke-width="5"/></g>`;}
+// Behörden-Gebäude (Giebel + 4 Säulen + Sockel); dome=true: Bundes-Gebäude mit Kuppel
+function BLD(dome=false,c='#EEDECE'){return `${dome?`<path d="M-70 -128a70 66 0 0 1 140 0z" fill="#97B9A8" stroke="#1F3B35" stroke-width="7"/><rect x="-8" y="-218" width="16" height="30" rx="6" fill="#1F3B35"/>`:''}
+  <path d="M-150 -60L0 -132 150 -60z" fill="${c}" stroke="#1F3B35" stroke-width="8" stroke-linejoin="round"/>
+  <rect x="-140" y="-62" width="280" height="22" rx="6" fill="#1F3B35"/>
+  ${[-104,-36,36,104].map(x=>`<rect x="${x-16}" y="-40" width="32" height="150" rx="6" fill="${c}" stroke="#1F3B35" stroke-width="6"/>`).join('')}
+  <rect x="-160" y="110" width="320" height="26" rx="8" fill="#1F3B35"/><rect x="-176" y="136" width="352" height="22" rx="8" fill="#376259"/>`;}
+// Akten-Stapel (Sentença)
+const STACK=`<rect x="-150" y="-170" width="300" height="370" rx="12" fill="#E4E9E6" stroke="#1F3B35" stroke-width="5" transform="rotate(-6)"/>
+  <rect x="-150" y="-180" width="300" height="370" rx="12" fill="#F1F3F1" stroke="#1F3B35" stroke-width="5" transform="rotate(4)"/>
+  <rect x="-150" y="-190" width="300" height="380" rx="12" fill="#FFFFFF" stroke="#1F3B35" stroke-width="5"/>
+  ${LN(-120,[-140,-112,-84,-56,-28,0,28,56,84],[230,190,220,170,236,200,214,180,150],'#9AA6A1',11)}
+  <rect x="-70" y="-206" width="140" height="34" rx="10" fill="#BDCBCB" stroke="#1F3B35" stroke-width="5"/>`;
+// Richterhammer (id gv dreht um den Griff-Endpunkt) + Block
+const GAVEL=`<rect x="-100" y="100" width="200" height="34" rx="10" fill="#1F3B35"/><rect x="-74" y="76" width="148" height="28" rx="8" fill="#376259"/>
+  <g id="gv"><rect x="0" y="-11" width="210" height="22" rx="10" fill="#B9895E" stroke="#1F3B35" stroke-width="4"/>
+  <rect x="-36" y="-70" width="72" height="140" rx="16" fill="#B9895E" stroke="#1F3B35" stroke-width="6"/><rect x="-42" y="-74" width="84" height="18" rx="6" fill="#1F3B35"/><rect x="-42" y="56" width="84" height="18" rx="6" fill="#1F3B35"/></g>`;
+// Rund-Plakette (ohne Schrift): Ring + innerer Kreis
+const BADGE=(c)=>`<circle cx="0" cy="0" r="74" fill="${c}" stroke="#1F3B35" stroke-width="10"/><circle cx="0" cy="0" r="44" fill="none" stroke="#FBFAF6" stroke-width="8"/>`;
+// Preisschild ohne Zahl
+const TAGX=(x,y,id)=>`<g id="${id}" data-c="${x+110},${y+50}"><path d="M${x} ${y}h170l50 50-50 50h-170z" fill="#FBFAF6" stroke="#1F3B35" stroke-width="6"/><circle cx="${x+172}" cy="${y+50}" r="12" fill="#1F3B35"/><rect x="${x+26}" y="${y+32}" width="110" height="36" rx="10" fill="#376259"/></g>`;
+// Handy-Umriss (Endcard: „Envie a foto“), Bildschirm mit Mini-Certidão
+const PHONE=`<rect x="-150" y="-260" width="300" height="520" rx="44" fill="#1F3B35"/><rect x="-128" y="-222" width="256" height="400" rx="16" fill="#FBFAF6"/>
+  <g transform="translate(0 -24) scale(.62)">${CERT()}</g>
+  <circle cx="0" cy="220" r="26" fill="#FBFAF6" stroke="#97B9A8" stroke-width="6"/><rect x="-36" y="-246" width="72" height="12" rx="6" fill="#97B9A8"/>`;
+
+// ---- Bandeja ----
+const BD={x:170,y:150,w:650,h:720}, CC=[495,510];
+{let s=`<defs><clipPath id="bdc"><rect x="${BD.x}" y="${BD.y}" width="${BD.w}" height="${BD.h}" rx="12"/></clipPath>
+   <linearGradient id="pgS" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="rgba(31,59,53,.26)"/><stop offset="1" stop-color="rgba(31,59,53,0)"/></linearGradient></defs>
+  <rect x="116" y="130" width="760" height="820" rx="30" fill="rgba(20,40,36,.22)"/>
+  <rect x="100" y="110" width="760" height="800" rx="26" fill="#376259" stroke="#1F3B35" stroke-width="6"/>
+  <g clip-path="url(#bdc)"><rect x="${BD.x}" y="${BD.y}" width="${BD.w}" height="${BD.h}" fill="#F3EFE6"/>
+    <rect x="${BD.x}" y="${BD.y}" width="${BD.w}" height="18" fill="rgba(31,59,53,.10)"/>
+    <g id="cont">
+    <g id="b1W"><g id="b1">${BLD(false)}</g></g>
+    <g id="b2W"><g id="b2">${BLD(true,'#FBFAF6')}</g></g>
+    <g id="b3W"><g id="b3a">${BLD(false)}</g><g id="b3b">${BLD(false,'#FBFAF6')}</g><g id="b3c">${BLD(false)}</g></g>
+    <g id="stW"><g id="st">${STACK}</g></g>
+    <g id="gaW"><g id="ga">${GAVEL}</g></g>
+    <g id="ceW"><g id="ce">${CERT()}</g></g>
+    <g id="fdW"><g id="fd">${CERT('#BDCBCB')}</g></g>
+    <g id="bgW"><path id="lk" d="M-190 0H190" stroke="#1F3B35" stroke-width="12" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1"/><g id="bgL">${BADGE('#97B9A8')}</g><g id="bgR">${BADGE('#EEDECE')}</g></g>
+    <g id="apW"><g id="ap">${APO()}</g></g>
+    <g id="veW"><g id="ve">${VER()}</g></g>
+    <g id="tagW"><g transform="translate(630 650) scale(1.4) translate(-670 -410)">${TAGX(560,360,'tg')}</g></g>
+    <g id="phW"><g id="ph">${PHONE}</g></g>
+    <circle id="ring" cx="0" cy="0" r="300" fill="none" stroke="#1F3B35" stroke-width="12" opacity="0"/>
+    ${QM(0,0,40,'q0')}${OK(0,0,46,'ok')}
+    </g>
+    <g id="zpW" style="display:none"><rect id="zs" x="${BD.x}" y="0" width="${BD.w}" height="40" fill="url(#pgS)"/><rect id="zp" x="${BD.x}" y="0" width="${BD.w}" height="0" fill="#FBFAF6" stroke="#C9C2B3" stroke-width="4"/>
+     <g id="zln">${LN(0,[0,32,64,96,128,160,192,224],[300,260,320,240,300,280,310,220],'#D7DCD9',10)}</g></g>
+  </g>
+  <rect x="100" y="110" width="40" height="800" rx="18" fill="#2F564E"/><rect x="820" y="110" width="40" height="800" rx="18" fill="#2F564E"/>
+  <rect x="92" y="846" width="776" height="72" rx="20" fill="#376259" stroke="#1F3B35" stroke-width="6"/>
+  <rect x="120" y="862" width="720" height="10" rx="5" fill="rgba(251,250,246,.28)"/>`;
+  $('PH').innerHTML=s;}
+
+const SIZE={STG:[960,1080],TAG:[744,248]};
+function put(id,x,y,r=0,k=1,o=1){const [w,h]=SIZE[id],el=$(id);
+  el.style.transform=`translate(${(x-w/2).toFixed(2)}px,${(y-h/2).toFixed(2)}px) rotate(${r.toFixed(2)}deg) scale(${k.toFixed(4)})`;
+  el.style.opacity=o; el.style.display=o>0.001?'':'none';}
+function pk(t,a,s0=.4){if(t<a)return 0; return s0+(1-s0)*back(lin(t,a,a+.25));}
+function gp(id,x,y,k,o=1){const e=$(id); e.setAttribute('transform',`translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${Math.max(.001,k).toFixed(4)})`); e.setAttribute('opacity',(k>0?o:0).toFixed(3));}
+function g(id,k,o=1){const e=document.getElementById(id); if(!e)return; const [cx,cy]=(e.dataset.c||'0,0').split(',').map(Number);
+  e.setAttribute('transform',`translate(${cx} ${cy}) scale(${Math.max(.001,k).toFixed(4)}) translate(${-cx} ${-cy})`); e.setAttribute('opacity',(k>0?o:0).toFixed(3));}
+function show(id,on){$(id).style.display=on?'':'none';}
+function at(id,x,y,r=0,k=1,o=1){const e=$(id); e.setAttribute('transform',`translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${r.toFixed(2)}) scale(${Math.max(.001,k).toFixed(4)})`); e.setAttribute('opacity',o.toFixed(3));}
+
+function lns(id,t,a,b,step=.14){const el=$(id); if(t<a||t>=b+.08){el.style.display='none';return;} el.style.display='';
+  const out=1-lin(t,b,b+.08);
+  el.querySelectorAll('.ln').forEach((l,i)=>{const a0=a+i*step, p=lin(t,a0,a0+.12); l.style.opacity=(Math.min(1,p*1.4+.6)*out).toFixed(3); if(t<a0)l.style.opacity=0; l.style.transform=`scale(${(.94+.06*eo(p)).toFixed(4)})`;});}
+function box(id,t,a,b,dIn=.15,dOut=.08,disp='flex'){const e=$(id); const o=t>=a&&t<b+dOut?Math.min(lin(t,a,a+dIn),1-lin(t,b,b+dOut)):0; e.style.opacity=o.toFixed(3); e.style.display=o>0?disp:'none'; return o;}
+
+const SEQ=[0,...SC].filter(a=>!(GMB&&a===CUT));
+function sceneOf(t){let i=0; for(let k=0;k<SEQ.length;k++) if(t>=SEQ[k]) i=k; return [PANE[SEQ[i]], SEQ[i]];}
+function dropSet(t,loop){ // Blatt: Unterkante fällt von oben (y 150, a−0,10) bis y 870 (a) → deckt die Innenfläche ganz; dann Oberkante 150 → 870 bis a+0,18 (unter die Lippe)
+  let T=null,B=null; const y0=BD.y, y1=BD.y+BD.h;
+  if(!loop) for(let k=1;k<SEQ.length;k++){const a=SEQ[k];
+    if(t>=a-WD&&t<a){T=y0; B=y0+BD.h*eo(lin(t,a-WD,a));}
+    else if(t>=a&&t<a+WU){B=y1; T=y0+BD.h*Math.pow(lin(t,a,a+WU),1.6);}}
+  if(T===null||B-T<1){show('zpW',false);return;}
+  show('zpW',true); $('zp').setAttribute('y',T.toFixed(1)); $('zp').setAttribute('height',(B-T).toFixed(1));
+  const falling=B<y1-.5; $('zs').setAttribute('y',(falling?B:T-40).toFixed(1)); $('zs').setAttribute('transform',falling?'':`translate(0 ${(2*T-40).toFixed(1)}) scale(1 -1)`);
+  $('zln').setAttribute('transform',`translate(${BD.x+60} ${(Math.max(T,B-BD.h)+90).toFixed(1)})`); $('zln').setAttribute('opacity',B-T>420?1:0);}
+
+function paneAnim(n,t,tb,loop,endc){
+  ['b1W','b2W','b3W','stW','gaW','ceW','fdW','bgW','apW','veW','tagW','phW'].forEach(i=>show(i,false));
+  ['q0','ok'].forEach(i=>gp(i,0,0,0)); $('ring').setAttribute('opacity',0);
+  g('aseal',1); g('seal',1);
+  const okAt=(a,x,y)=>{gp('ok',x,y,t>=a?pk(t,a,.4):0);};
+  const w=loop?0:Math.sin(Math.PI*2*tb/1.0);
+  if(endc){   // Endcard: Handy mit der Certidão (passt zu „Envie a foto“), Haken 28,5
+    show('phW',true); at('ph',CC[0],330,0,.62+.01*w);
+    gp('ok',CC[0]+120,330-130,t>=ENDC+1.0?pk(t,ENDC+1.0,.4)*(1+.06*Math.sin(Math.PI*2*lin(t,ENDC+2,ENDC+3))):0);
+    return;}
+  if(n===0){   // Hook: Certidão in der Bandeja, „?“ pulsiert; 2,5 Apostila-Blatt gleitet daneben, Siegel + Ring + Punch
+    show('ceW',true);
+    const s=loop||t<2.5?0:eo(lin(t,2.5,2.75));
+    at('ce',495-150*s+(loop?0:4*w),316+(loop?0:3*Math.sin(Math.PI*2*tb/2.0)),-3+1.5*w*(1-s),.7);
+    if(s>0){ show('apW',true); at('ap',900-240*s,316,4,.72); g('aseal',t>=2.5?pk(t,2.5,.3):1); }
+    gp('q0',700-40*s,214,(1-s)*.9*(1+.10*w));
+    if(!loop&&t>=2.5){ const rk=pk(t,2.5,.6); at('ring',660,316,0,Math.max(.001,rk*.48),1); $('ring').setAttribute('opacity',(1-lin(t,2.75,2.97)*.6).toFixed(3)); } }
+  if(n===1){   // Certidão → órgão estadual: Gebäude gleitet 3,5 heran (Klick), Apostila wandert 4,0–4,5 auf die Certidão, 5,5 Haken
+    show('b1W',true); show('ceW',true); show('apW',true);
+    const m=eio(lin(t,3.5,3.9));
+    at('b1',660+200*(1-m),620,0,.95,m>0?1:0);
+    at('ce',350,420,-3,.82);
+    const a=eo(lin(t,4.0,4.5)), wb=t>=4.5?2*Math.sin(Math.PI*2*lin(t,4.5,4.9))*(1-lin(t,4.5,4.9)):0;
+    at('ap',660-250*a,560-80*a,4+wb,.5+.12*a,t>=4.0?1:0);
+    okAt(5.5,740,250);}
+  if(n===2){   // Sentença → Landgericht: Akten-Stapel + Hammer; 7,5 Hammer schlägt (Punch), Apostila-Siegel springt auf; 8,5 Haken
+    show('stW',true); show('gaW',true); show('apW',true);
+    at('st',350,450,-3,.86);
+    const sw=loop?0:(t<7.42?28*eo(lin(t,6.5,7.3)):(t<7.5?28*(1-lin(t,7.42,7.5)):-3*Math.sin(Math.PI*lin(t,7.5,7.75))));
+    at('ga',500,630,0,.95); $('gv').setAttribute('transform',`rotate(${sw.toFixed(2)} 210 0)`);
+    const k=t>=7.5?pk(t,7.5,.4):0; at('ap',560,330,6,.46*Math.max(.001,k),k>0?1:0);
+    okAt(8.5,760,250);}
+  if(n===3){   // Documento federal → BfAA: Bundes-Gebäude mit Kuppel; 10,5 Dokument gleitet heran (Klick); 11,0 Apostila + Siegel + Punch; 12,5 Haken
+    show('b2W',true); show('fdW',true); show('apW',true);
+    at('b2',495,640,0,1.0);
+    const m=eio(lin(t,10.5,10.9));
+    at('fd',330-90*(1-m),400,-4,.66,m);
+    const k=t>=11.0?pk(t,11.0,.4):0; at('ap',640,400,5,.62*Math.max(.001,k),k>0?1:0);
+    okAt(12.5,760,240);}
+  if(n===4){   // Cada estado: drei Landes-Gebäude; 14,0 Certidão senkt sich zum mittleren (Klick); 14,5 Ring + Punch (kein Haken)
+    show('b3W',true); show('ceW',true);
+    at('b3a',322,650,0,.5); at('b3b',495,650,0,.62); at('b3c',668,650,0,.5);
+    const d=eio(lin(t,13.6,14.0));
+    at('ce',495,300+90*d,-2+2*d,.62);
+    if(!loop&&t>=14.5){ const rk=pk(t,14.5,.6); at('ring',495,610,0,Math.max(.001,rk*.56*(1+(t>=14.8?.03*Math.sin(Math.PI*2*(t-14.8)/1.0):0))),1); $('ring').setAttribute('opacity',1); } }
+  if(n===5){   // Convenção: zwei Plaketten, 17,5 Verbindungslinie zieht sich (Klick); 18,5 Apostila in der Mitte, Siegel (Stempel)
+    show('bgW',true); show('apW',true);
+    at('bgW',495,600,0,1.15); const bp=t>=18.5?.04*Math.sin(Math.PI*2*(t-18.5)/1.0):0; at('bgL',-200,0,0,1+bp); at('bgR',200,0,0,1-bp);
+    const p=loop?0:eo(lin(t,17.5,18.1)); $('lk').setAttribute('stroke-dashoffset',(1-p).toFixed(4));
+    const k=t>=18.5?pk(t,18.5,.4):0; at('ap',495,330,0,.78*Math.max(.001,k),k>0?1:0);
+  }
+  if(n===6){   // Tradução no Brasil: Certidão + Apostila links, 21,0 Versão gleitet heran; 21,5 Siegel + Punch; 22,5 Haken
+    show('ceW',true); show('apW',true); show('veW',true);
+    at('ce',330,430,-5,.72); at('ap',360,560,6,.6);
+    const m=eio(lin(t,20.9,21.3));
+    at('ve',700-60*(1-m),500,4,.82,m);
+    g('seal',t>=21.5?pk(t,21.5,.3):0.001);
+    okAt(22.5,770,250);}
+  if(n===7){   // Preis: Certidão + Apostila, Preisschild ohne Zahl gleitet 24,5 heran (Klick), 25,5 Punch, 26,5 Haken
+    show('ceW',true); show('apW',true); show('tagW',true);
+    at('ce',350,470,-4,.72); at('ap',560,500,5,.6);
+    const m=eio(lin(t,24.5,24.9));
+    g('tg',m>0?(t>=25.5?pk(t,25.5,.6):m*.6):0.001);
+    if(t>=26.0) $('tg').setAttribute('transform',`rotate(${(8*Math.sin(Math.PI*2*lin(t,26.0,26.6))*(1-lin(t,26.0,26.6))).toFixed(2)} 560 410)`);
+    okAt(26.5,780,250);}
+}
+
+function render(tn){
+  let t=tn>=END-1e-6?LOOPD+.01:remap(tn);
+  const loop=t>=LOOPD; if(loop)t=0;
+  const tb=loop?0:tn;
+  $('bg1').style.transform=`translate(${Math.sin(tb*.4)*24}px,${-tb*3}px)`; $('bg2').style.transform=`translate(${-tb*3}px,${Math.cos(tb*.5)*18}px)`;
+
+  // Bandeja: unten (Hook Oberkante 1000, Endcard 1116), steigt 3,0–3,5 nach oben (Oberkante 724)
+  const bob=loop?0:10*Math.sin(Math.PI*2*tb/1.0);
+  let top;
+  if(t>=ENDC) top=1116+bob;
+  else {const r=eo(lin(t,3.0,3.5)); top=1000+(724-1000)*r+bob*(1-r)+(t>=3.5?5*Math.sin((tb-3.5)*1.6):0);}
+  const tilt=(t<3.0||t>=ENDC)?(loop?0:1.2*Math.sin(Math.PI*2*tb/2.0)):0;
+  put('STG',540,top+540,tilt);
+  const endc=t>=ENDC;
+  let n; if(endc){n=0;} else [n]=sceneOf(t);
+  paneAnim(n,t,tb,loop,endc); dropSet(endc?-1:t,loop||endc);
+  // Etikett: Frame 0 bis 2,97 (danach steigt die Bandeja)
+  if(t<2.97) put('TAG',500+(loop?0:6*Math.sin(Math.PI*2*tb/2.0)),992,-1.5+(loop?0:1.2*Math.sin(Math.PI*2*tb/1.0)),1,1); else put('TAG',500,992,0,1,0);
+
+  // Kamera: leichter Push je Szene + Zoom-Punch 1→1,05→1 in 0,22 s (um 540/1000); Folha-Schnitt = kleiner Ruck nach unten
+  let push=1;
+  if(t<3.0) push=loop?1:1+.012*lin(t,0,2.6);
+  else if(t<ENDC){let s0=3.0; for(const a of SC) if(t>=a) s0=a; push=1+.014*lin(t,s0+.4,s0+3.5);}
+  const punch=PUNCH.reduce((m,p)=>m*(1+.05*Math.sin(Math.PI*lin(t,p,p+.22))),1);
+  const jolt=loop?0:SEQ.slice(1).reduce((m,a)=>m+(t>=a&&t<a+.12?6*Math.sin(Math.PI*lin(t,a,a+.12)):0),0);
+  const s=(1+(loop?0:.004*Math.sin(tb*1.3)))*push*punch, dy=(loop?0:4*Math.sin(tb*.9));
+  $('world').style.transform=`translate(${(540-540*s).toFixed(2)}px,${(1000-1000*s+dy+jolt).toFixed(2)}px) scale(${s.toFixed(5)})`;
+
+  // ---- Hook + Mitmach-Pille (Frame 0 fertig, voll bis 2,97 s, dann harter Schnitt) ----
+  {const on=t<2.97; $('hook').style.display=on?'':'none';
+   $('mk1').style.transformOrigin='0 50%'; $('mk1').style.transform=`scale(${1+(loop?0:.03*Math.sin(Math.PI*lin(t,1.0,1.3)))})`;
+   const M=$('mit'); M.style.display=on?'flex':'none';
+   M.style.transform=`scale(${(1+(loop?0:.04*Math.sin(Math.PI*lin(t,1.5,1.72)))).toFixed(4)})`;}
+  // ---- Captions + Belege (gleichzeitig) ----
+  SC.forEach((a,i)=>{if(GMB&&a===CUT){$('c'+(i+1)).style.display='none';$('s'+(i+1)).style.display='none';return;} lns('c'+(i+1),t,a,a+CAPD); box('s'+(i+1),t,a,a+CAPD);});
+  // ---- CTA-Chip ----
+  {const Cp=$('chip'); $('chipT').textContent=GMB?'Preço na hora no site':'Preço na hora · link na bio';
+   const p=lin(t,3.0,3.2); const on=t>=3.0&&t<ENDC; Cp.style.display=on?'flex':'none'; Cp.style.opacity=(Math.min(1,.6+p*2)*(1-lin(t,ENDC-.08,ENDC))).toFixed(3); Cp.style.transform=`scale(${(.94+.06*eo(p)).toFixed(4)})`;}
+  // ---- Endcard ----
+  {const E=$('end'); const o=t>=ENDC&&!loop?1:0; E.style.opacity=o.toFixed(3); E.style.display=o>0?'':'none';
+   $('eBio').textContent=GMB?'no site':'link na bio';
+   if(GMB){ // Variable GMB: WhatsApp zuerst und größer
+     $('eWa').style.top='940px'; $('eWa').style.fontSize='82px'; $('eWaI').setAttribute('width',88); $('eWaI').setAttribute('height',88);
+     $('eUrl').style.top='1056px'; }
+   const b=lin(t,ENDC,ENDC+.15); $('eBio').style.transform=`scale(${(.94+.06*eo(b)).toFixed(4)})`;}
+}
+render(0);
+</script></body></html>
